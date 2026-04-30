@@ -3,12 +3,12 @@ import { Prompt } from "next/font/google";
 import "./globals.css";
 import "boxicons/css/boxicons.min.css";
 
-const promptFont = {
+const promptFont = Prompt({
   subsets: ["latin"],
   variable: "--font-prompt",
   display: "swap",
   weight: ["300", "400", "500", "600"],
-};
+});
 
 export const metadata: Metadata = {
   title: "Digital store | Premium products",
@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={promptFont.variable}>
+    <html lang="en" className={promptFont.className}>
       <body className="min-h-full flex flex-col m-0 p-0">{children}</body>
     </html>
   );

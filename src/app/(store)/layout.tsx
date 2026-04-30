@@ -10,7 +10,7 @@ function StoreLayout({ children }: Props) {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <main className="grow">{children}</main>
+      <main className="grow pt-24">{children}</main>
       <Footer />
     </div>
   );
