@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { categories } from "../data/products";
 
 function Footer() {
+  const currentYear = new Date().getFullYear();
   return (
     <footer>
       <div className="bg-[#003d5b] py-16">
@@ -33,7 +35,7 @@ function Footer() {
         </div>
       </div>
       <div className="max-w-7xl mx-auto py-16">
-        <div className="grid grid-cols md:grid-cols-12 gap-8 ">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 ">
           <div className="col-span-2 md:col-span-4">
             <Link href={"/"} className="flex items-center mb-6 ">
               <div className="bg-[#edae49] text-[#003d5b] w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl mr-2">
@@ -58,6 +60,113 @@ function Footer() {
                   ></i>
                 </a>
               ))}
+            </div>
+          </div>
+          <div className="col-span-1 md:col-span-2">
+            <h3 className="text-[#003d5b] font-bold mb-4 text-lg">Categories</h3>
+            <ul className="space-y-2.5">
+              {categories.slice(0, 5).map((category) => (
+                <li key={category.slug}>
+                  <Link
+                    href={"/products"}
+                    className="text-gray-600 hover:text-[#00798c] hover:translate-x-1 inline-flex items-center transition-transform"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#edae49] opacity-70 mr-2 inline-block"></span>
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href={"products"}
+                  className="text-[#00798c] hover:text-[#003d5b] font-medium hover:translate-x-1 inline-flex items-center transition-transform group"
+                >
+                  View All{" "}
+                  <i className="bx bx-right-arrow-alt ml-1 opacity-70 group-hover:translate-x-1 transition-transform"></i>
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="col-span-1 md:col-span-2">
+            <h3 className="text-[#003d5b] font-bold mb-4 text-lg">Shop</h3>
+            <ul className="space-y-2.5">
+              {[
+                "All Products",
+                "Deals",
+                "New arrivals",
+                "Best sellers",
+                "Gift cards",
+              ].map((item) => (
+                <li key={item}>
+                  <a
+                    href={"#"}
+                    className="text-gray-600 hover:text-[#00798c] hover:translate-x-1 inline-flex items-center transition-transform"
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="col-span-1 md:col-span-2">
+            <h3 className="text-[#003d5b] font-bold mb-4 text-lg">Support</h3>
+            <ul className="space-y-2.5">
+              {["Contact us", "FAQs", "Returns", "Track Order"].map((item) => (
+                <li key={item}>
+                  <a
+                    href={"#"}
+                    className="text-gray-600 hover:text-[#00798c] hover:translate-x-1 inline-flex items-center transition-transform"
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="col-span-1 md:col-span-2">
+            <h3 className="text-[#003d5b] font-bold mb-4 text-lg">Company</h3>
+            <ul className="space-y-2.5">
+              {["About us", "Carees", "Privacy Policy", "Blog", "Press"].map((item) => (
+                <li key={item}>
+                  <a
+                    href={"#"}
+                    className="text-gray-600 hover:text-[#00798c] hover:translate-x-1 inline-flex items-center transition-transform"
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-gray-200">
+        <div className="mx-auto p-6 max-w-7xl">
+          <div className="flex flex-col justify-between items-center md:flex-row">
+            <div className="text-gray-500 text-sm mb-4 md:mb-0">
+              &copy; {currentYear} Digital store. All rights reserved.
+            </div>
+            <div className="flex items-center">
+              <div className="hidden md:flex items-center mr-6 space-x-3">
+                {["visa", "mastercard", "paypal", "apple"].map((method) => (
+                  <div className="text-gray-400" key={method}>
+                    <i className={`bx bxl-${method} text-xl`}></i>
+                  </div>
+                ))}
+              </div>
+              <div className="flex space-x-4 items-center">
+                <a href="#" className="text-sm text-gray-500 hover:text-[#003db5]">
+                  Terms
+                </a>
+                <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+                <a href="#" className="text-sm text-gray-500 hover:text-[#003db5]">
+                  Privacy
+                </a>
+                <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+                <a href="#" className="text-sm text-gray-500 hover:text-[#003db5]">
+                  Cookies
+                </a>
+              </div>
             </div>
           </div>
         </div>
